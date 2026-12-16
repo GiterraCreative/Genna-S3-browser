@@ -1,7 +1,7 @@
 {
   "name": "genna-s3-browser",
   "productName": "Genna S3 Browser",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Desktop browser for S3-compatible object storage (AWS S3, MinIO, Biznet Gio, etc.)",
   "homepage": "https://github.com/GiterraCreative/Genna-S3-browser",
   "author": {
