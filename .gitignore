@@ -1,0 +1,25 @@
+node_modules/
+dist/
+release/
+
+# Claude / AI tooling
+CLAUDE.md
+.claude/
+docs/superpowers/
+
+# secrets & code-signing certificates
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+
+# logs
+*.log
+npm-debug.log*
+
+# editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

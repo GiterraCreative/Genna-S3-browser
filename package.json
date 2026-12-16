@@ -1,0 +1,94 @@
+{
+  "name": "genna-s3-browser",
+  "productName": "Genna S3 Browser",
+  "version": "0.1.6",
+  "description": "Desktop browser for S3-compatible object storage (AWS S3, MinIO, Biznet Gio, etc.)",
+  "homepage": "https://github.com/GiterraCreative/Genna-S3-browser",
+  "author": {
+    "name": "Genna",
+    "email": "slvns.dev@proton.me"
+  },
+  "license": "MIT",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "vite build && electron .",
+    "build": "vite build",
+    "test": "node --test test/*.test.js",
+    "dist": "npm version patch --no-git-tag-version && vite build && electron-builder --linux deb",
+    "dist:linux": "npm version patch --no-git-tag-version && vite build && electron-builder --linux deb",
+    "dist:win": "npm version patch --no-git-tag-version && vite build && electron-builder --win nsis",
+    "dist:win:portable": "npm version patch --no-git-tag-version && vite build && electron-builder --win zip -c.win.signAndEditExecutable=false",
+    "dist:mac": "npm version patch --no-git-tag-version && vite build && electron-builder --mac dmg"
+  },
+  "build": {
+    "appId": "id.genna.s3browser",
+    "productName": "Genna S3 Browser",
+    "executableName": "genna-s3-browser",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "synopsis": "Browser for S3-compatible object storage",
+      "maintainer": "Genna <slvns.dev@proton.me>",
+      "syncDesktopName": true
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Genna S3 Browser"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.utilities"
+    },
+    "dmg": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    }
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1152.0",
+    "@aws-sdk/lib-storage": "^3.1152.0",
+    "@aws-sdk/s3-request-presigner": "^3.1152.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "electron": "^44.12.2",
+    "electron-builder": "^26.15.3",
+    "vite": "^8.3.4",
+    "vue": "^3.5.44"
+  },
+  "allowScripts": {
+    "electron": true,
+    "electron-winstaller": false
+  },
+  "desktopName": "genna-s3-browser.desktop"
+}
